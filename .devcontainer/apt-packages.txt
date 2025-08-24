@@ -1,0 +1,54 @@
+build-essential
+sudo
+openssh-client
+ca-certificates
+tree
+
+unzip
+
+
+# 시스템 모니터링 및 성능 분석
+btop        # 리소스 사용량 확인 (htop 대체 또는 보완)
+iotop       # 실시간 디스크 I/O 사용량 보기
+glances     # 종합 시스템 모니터링 도구
+
+# 디스크 및 파일 관리
+fd-find     # 빠른 파일 검색 (find보다 직관적, 'fdfind' 명령어로 사용됨)
+ripgrep     # 빠른 텍스트 검색 (grep 대체)
+bat         # cat 대체, 구문 강조 포함
+ncdu        # 디스크 사용량 시각화 (이미 포함)
+vim
+
+just
+
+# 네트워크 도구
+iproute2    # 현대적 네트워크 관리 툴 (ip 명령어 제공)
+traceroute  # 네트워크 경로 추적
+nmap        # 포트 스캐닝 및 네트워크 탐지
+dnsutils    # nslookup, dig 같은 DNS 유틸리티 포함
+iputils-ping
+
+# 개발 및 작업 환경
+make        # 컴파일/빌드 자동화 도구
+gcc         # C 컴파일러
+
+# 편의 도구
+fzf         # 터미널에서 fuzzy 검색 기능 제공
+zoxide      # cd 명령어 대체, 자주 가는 디렉토리 기억
+xclip       # 터미널에서 클립보드 사용
+httpie      # curl보다 사람이 읽기 쉬운 HTTP 클라이언트
+curl
+
+
+# 쉘 및 터미널 도구
+zsh         # 
+autojump    # 디렉토리 빠른 이동
+lsd         # ls 대체, 컬러 및 트리 지원
+
+# 보안 및 방화벽
+fail2ban    # SSH 등 공격 감지 후 자동 차단
+nftables    # ufw 외에도 사용할 수 있는 고급 방화벽 툴
+
+# 문서 및 기타
+manpages-dev # 개발 관련 man 페이지 확장
+tldr         # 명령어 요약본 (man보다 간결함)

@@ -1,0 +1,51 @@
+{
+    // === 기본 설정 ===
+    "name": "my-ubuntu-dev",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "remoteUser": "dh",
+    "forwardPorts": [],
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": {}, // Git 설치 (필수)
+        "ghcr.io/jsburckhardt/devcontainer-features/ruff:1": {} // ruff
+    },
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+        "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python", // Python 기본 확장
+                "charliermarsh.ruff", // Ruff 린터/포맷터
+                "ms-toolsai.jupyter", // Jupyter notebook 지원
+                "njpwerner.autodocstring" // 자동 docstring 생성
+            ],
+            "settings": {
+                "autoDocstring.docstringFormat": "google", // docstring 형식 설정
+                "[python]": {
+                    "editor.formatOnSave": true,
+                    "editor.defaultFormatter": "charliermarsh.ruff", // Ruff 포맷터 사용
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.ruff": "explicit",
+                        "source.organizeImports.ruff": "explicit"
+                    }
+                },
+                "notebook.lineNumbers": "on", // 노트북에서 라인 번호 표시
+                "files.exclude": {
+                    "**/.git": true,
+                    "**/.svn": true,
+                    "**/.hg": true,
+                    "**/.DS_Store": true,
+                    "**/Thumbs.db": true,
+                    "**/.pytest_cache": true,
+                    "**/.ruff_cache": true,
+                    "**/.coverage": true,
+                    "**/__pycache__": true,
+                    "**/*.egg-info": true
+                }
+            }
+        }
+    }
+}
